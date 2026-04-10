@@ -76,6 +76,35 @@ thead th {
   color: #374151;
   font-weight: 900;
 }
+.table-controls {
+  display: block;
+  margin-bottom: 1rem;
+}
+.table-search {
+  width: 100%;
+}
+.rows-per-page {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.rows-per-page label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rows-per-page select {
+  font-weight: 600;
+  background: #fff;
+}
 .actions { display: flex; gap: 8px; align-items: center; }
 .alert {
   margin-bottom: 14px;
@@ -136,6 +165,9 @@ thead th {
 @media (max-width: 768px) {
   .grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: 1fr; }
+  .rows-per-page {
+    width: 100%;
+  }
   table, thead, tbody, th, td, tr { display: block; }
   thead { display: none; }
   tr { border: 1px solid #eceff4; border-radius: 8px; margin-bottom: 8px; padding: 8px; background: #fff; }

@@ -277,16 +277,20 @@ export function App() {
 
       <section className="card">
         <h2>Employees</h2>
-        <div className="actions" style={{ marginBottom: "1rem" }}>
-          <input
-            placeholder="Search by name, email, title, department, country, status"
-            value={employeeQuery}
-            onChange={(e) => {
-              setEmployeeQuery(e.target.value);
-              setPage(1);
-            }}
-          />
-          <label htmlFor="per-page-select">Rows per page:</label>
+        <div className="table-controls">
+          <div className="table-search">
+            <input
+              placeholder="Search by name, email, title, department, country, status"
+              value={employeeQuery}
+              onChange={(e) => {
+                setEmployeeQuery(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+        </div>
+        <div className="rows-per-page">
+          <label htmlFor="per-page-select">Rows per page</label>
           <select
             id="per-page-select"
             value={perPage}
