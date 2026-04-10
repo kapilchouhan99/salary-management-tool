@@ -41,7 +41,41 @@ button.secondary { background: #4b5563; }
 button.danger { background: #b91c1c; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { border-bottom: 1px solid #eceff4; padding: 10px 8px; text-align: left; }
-thead th { background: #f8fafc; font-weight: 700; }
+thead th {
+  background: #f8fafc;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 0;
+}
+.sort-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+}
+.sort-button:hover {
+  color: #1d4ed8;
+  background: #eef2ff;
+}
+.sort-button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+.sort-icon {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 900;
+}
 .actions { display: flex; gap: 8px; align-items: center; }
 .alert {
   margin-bottom: 14px;

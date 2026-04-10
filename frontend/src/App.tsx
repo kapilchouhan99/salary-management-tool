@@ -168,8 +168,8 @@ export function App() {
   };
 
   const sortArrow = (column: string) => {
-    if (sortBy !== column) return "";
-    return sortDir === "asc" ? " ^" : " v";
+    if (sortBy !== column) return "↕";
+    return sortDir === "asc" ? "↑" : "↓";
   };
 
   return (
@@ -304,11 +304,36 @@ export function App() {
         <table>
           <thead>
             <tr>
-              <th><button type="button" className="secondary" onClick={() => handleSort("full_name")}>Name{sortArrow("full_name")}</button></th>
-              <th><button type="button" className="secondary" onClick={() => handleSort("job_title")}>Title{sortArrow("job_title")}</button></th>
-              <th><button type="button" className="secondary" onClick={() => handleSort("country")}>Country{sortArrow("country")}</button></th>
-              <th><button type="button" className="secondary" onClick={() => handleSort("salary_cents")}>Salary{sortArrow("salary_cents")}</button></th>
-              <th><button type="button" className="secondary" onClick={() => handleSort("email")}>Email{sortArrow("email")}</button></th>
+              <th aria-sort={sortBy === "full_name" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+                <button type="button" className="sort-button" onClick={() => handleSort("full_name")}>
+                  <span>Name</span>
+                  <span className="sort-icon">{sortArrow("full_name")}</span>
+                </button>
+              </th>
+              <th aria-sort={sortBy === "job_title" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+                <button type="button" className="sort-button" onClick={() => handleSort("job_title")}>
+                  <span>Title</span>
+                  <span className="sort-icon">{sortArrow("job_title")}</span>
+                </button>
+              </th>
+              <th aria-sort={sortBy === "country" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+                <button type="button" className="sort-button" onClick={() => handleSort("country")}>
+                  <span>Country</span>
+                  <span className="sort-icon">{sortArrow("country")}</span>
+                </button>
+              </th>
+              <th aria-sort={sortBy === "salary_cents" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+                <button type="button" className="sort-button" onClick={() => handleSort("salary_cents")}>
+                  <span>Salary</span>
+                  <span className="sort-icon">{sortArrow("salary_cents")}</span>
+                </button>
+              </th>
+              <th aria-sort={sortBy === "email" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+                <button type="button" className="sort-button" onClick={() => handleSort("email")}>
+                  <span>Email</span>
+                  <span className="sort-icon">{sortArrow("email")}</span>
+                </button>
+              </th>
               <th>Actions</th>
             </tr>
           </thead>
