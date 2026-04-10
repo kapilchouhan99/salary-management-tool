@@ -8,6 +8,7 @@ End-to-end salary management application for ~10,000 employees, built for HR per
 
 ## Features
 - Employee CRUD via UI and API
+- Employees listing pagination (`page`, `per_page`) with response metadata
 - Salary insights by country and job title
 - Extra metrics: employee count, active employees, unique titles
 - Responsive UI optimized for small screens
