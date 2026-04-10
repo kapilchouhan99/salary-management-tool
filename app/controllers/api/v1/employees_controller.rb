@@ -2,9 +2,12 @@ class Api::V1::EmployeesController < ApplicationController
   DEFAULT_PAGE = 1
   DEFAULT_PER_PAGE = 25
   MAX_PER_PAGE = 100
+  SORTABLE_COLUMNS = %w[full_name job_title country salary_cents email].freeze
+  DEFAULT_SORT_BY = "full_name"
+  DEFAULT_SORT_DIR = "asc"
 
   def index
-    employees = Employee.order(:id)
+    employees = Employee.search(params[:query]).order(parsed_sort_by => parsed_sort_dir)
     page = parsed_page
     per_page = parsed_per_page
     total_count = employees.count
@@ -67,5 +70,15 @@ class Api::V1::EmployeesController < ApplicationController
     return DEFAULT_PER_PAGE unless per_page.positive?
 
     [per_page, MAX_PER_PAGE].min
+  end
+
+  def parsed_sort_by
+    sort_by = params[:sort_by].to_s
+    SORTABLE_COLUMNS.include?(sort_by) ? sort_by : DEFAULT_SORT_BY
+  end
+
+  def parsed_sort_dir
+    direction = params[:sort_dir].to_s.downcase
+    %w[asc desc].include?(direction) ? direction : DEFAULT_SORT_DIR
   end
 end
