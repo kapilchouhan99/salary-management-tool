@@ -1,0 +1,19 @@
+one:
+  full_name: "Alex Carter"
+  job_title: "Software Engineer"
+  country: "India"
+  salary_cents: 1000000
+  email: "alex@example.com"
+  department: "Engineering"
+  hired_on: 2022-01-01
+  status: "active"
+
+two:
+  full_name: "Maya Scott"
+  job_title: "Software Engineer"
+  country: "India"
+  salary_cents: 1500000
+  email: "maya@example.com"
+  department: "Engineering"
+  hired_on: 2021-01-01
+  status: "active"
