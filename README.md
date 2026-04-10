@@ -45,3 +45,22 @@ Frontend:
 cd frontend
 npm test -- --watchAll=false
 ```
+
+## Deployment (quick path)
+- **Backend (Render/Railway/Fly):**
+  - Provision Ruby service, set startup command to `bundle exec rails server -p $PORT -e production`.
+  - Add build step: `bundle install && bin/rails db:migrate`.
+  - Set `RAILS_MASTER_KEY` from `config/master.key`.
+- **Frontend (Vercel/Netlify):**
+  - Build command: `npm run build`
+  - Publish directory: `build`
+  - Environment variable: `REACT_APP_API_BASE=https://<your-backend-domain>/api/v1`
+- **CORS:**
+  - Set backend env `FRONTEND_ORIGIN` to the deployed frontend URL.
+
+## Demo video checklist
+- Show seeding (`bin/rails db:seed`) and final employee count.
+- Show CRUD from UI (create, edit, delete, list refresh).
+- Show insights by country and by job title.
+- Show responsive behavior on narrow viewport/mobile simulation.
+- Show tests passing (`bin/rails test` and frontend `npm test`).
