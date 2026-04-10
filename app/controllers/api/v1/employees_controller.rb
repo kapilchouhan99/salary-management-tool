@@ -1,7 +1,24 @@
 class Api::V1::EmployeesController < ApplicationController
+  DEFAULT_PAGE = 1
+  DEFAULT_PER_PAGE = 25
+  MAX_PER_PAGE = 100
+
   def index
     employees = Employee.order(:id)
-    render json: employees
+    page = parsed_page
+    per_page = parsed_per_page
+    total_count = employees.count
+    paginated_employees = employees.offset((page - 1) * per_page).limit(per_page)
+
+    render json: {
+      data: paginated_employees,
+      meta: {
+        page: page,
+        per_page: per_page,
+        total_count: total_count,
+        total_pages: (total_count.to_f / per_page).ceil
+      }
+    }
   end
 
   def show
@@ -38,5 +55,17 @@ class Api::V1::EmployeesController < ApplicationController
 
   def employee_params
     params.require(:employee).permit(:full_name, :job_title, :country, :salary_cents, :email, :department, :hired_on, :status)
+  end
+
+  def parsed_page
+    page = params[:page].to_i
+    page.positive? ? page : DEFAULT_PAGE
+  end
+
+  def parsed_per_page
+    per_page = params[:per_page].to_i
+    return DEFAULT_PER_PAGE unless per_page.positive?
+
+    [per_page, MAX_PER_PAGE].min
   end
 end

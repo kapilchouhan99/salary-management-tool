@@ -8,6 +8,23 @@ class Api::V1::EmployeesControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get api_v1_employees_url, as: :json
     assert_response :success
+
+    body = JSON.parse(response.body)
+    assert body.key?("data")
+    assert body.key?("meta")
+    assert_equal 1, body["meta"]["page"]
+    assert_equal 25, body["meta"]["per_page"]
+    assert body["meta"]["total_count"].is_a?(Integer)
+    assert body["meta"]["total_pages"].is_a?(Integer)
+  end
+
+  test "index respects page and per_page params" do
+    get "#{api_v1_employees_url}?page=1&per_page=1"
+    assert_response :success
+
+    body = JSON.parse(response.body)
+    assert_equal 1, body["data"].size
+    assert_equal 1, body["meta"]["per_page"]
   end
 
   test "should create employee" do
