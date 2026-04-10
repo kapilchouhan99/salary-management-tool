@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "./api";
-import { Employee, Insights } from "./types";
+import { Employee, EmployeesMeta, Insights } from "./types";
 
 const emptyForm: Employee = {
   full_name: "",
@@ -16,15 +16,23 @@ const emptyForm: Employee = {
 const currency = (value: number | null) => (value == null ? "-" : `$${(value / 100).toLocaleString()}`);
 
 export function App() {
+  const [perPage, setPerPage] = useState(25);
   const [employees, setEmployees] = useState<Employee[]>([]);
+  const [employeesMeta, setEmployeesMeta] = useState<EmployeesMeta | null>(null);
+  const [page, setPage] = useState(1);
   const [form, setForm] = useState<Employee>(emptyForm);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [insights, setInsights] = useState<Insights | null>(null);
   const [countryFilter, setCountryFilter] = useState("");
   const [titleFilter, setTitleFilter] = useState("");
 
-  const load = async () => setEmployees(await api.listEmployees());
-  useEffect(() => { void load(); }, []);
+  const load = async (nextPage = page) => {
+    const response = await api.listEmployees(nextPage, perPage);
+    setEmployees(response.data);
+    setEmployeesMeta(response.meta);
+  };
+
+  useEffect(() => { void load(page); }, [page, perPage]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,7 +43,7 @@ export function App() {
     }
     setForm(emptyForm);
     setEditingId(null);
-    await load();
+    await load(page);
   };
 
   const countries = useMemo(() => Array.from(new Set(employees.map((e) => e.country))), [employees]);
@@ -88,6 +96,22 @@ export function App() {
 
       <section className="card">
         <h2>Employees</h2>
+        <div className="actions" style={{ marginBottom: "1rem" }}>
+          <label htmlFor="per-page-select">Rows per page:</label>
+          <select
+            id="per-page-select"
+            value={perPage}
+            onChange={(e) => {
+              setPerPage(Number(e.target.value));
+              setPage(1);
+            }}
+          >
+            <option value={10}>10</option>
+            <option value={25}>25</option>
+            <option value={50}>50</option>
+            <option value={100}>100</option>
+          </select>
+        </div>
         <table>
           <thead>
             <tr>
@@ -104,12 +128,28 @@ export function App() {
                 <td>{employee.email}</td>
                 <td className="actions">
                   <button type="button" className="secondary" onClick={() => { setEditingId(employee.id || null); setForm(employee); }}>Edit</button>
-                  <button type="button" className="danger" onClick={async () => { if (employee.id) { await api.deleteEmployee(employee.id); await load(); } }}>Delete</button>
+                  <button type="button" className="danger" onClick={async () => { if (employee.id) { await api.deleteEmployee(employee.id); await load(page); } }}>Delete</button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        <div className="actions" style={{ marginTop: "1rem" }}>
+          <button type="button" className="secondary" disabled={page <= 1} onClick={() => setPage((prev) => Math.max(prev - 1, 1))}>
+            Previous
+          </button>
+          <span>
+            Page {employeesMeta?.page || page} of {employeesMeta?.total_pages || 1} ({employeesMeta?.total_count || 0} records)
+          </span>
+          <button
+            type="button"
+            className="secondary"
+            disabled={!employeesMeta || page >= employeesMeta.total_pages}
+            onClick={() => setPage((prev) => prev + 1)}
+          >
+            Next
+          </button>
+        </div>
       </section>
     </div>
   );

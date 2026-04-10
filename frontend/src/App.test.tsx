@@ -5,7 +5,10 @@ import { App } from "./App";
 
 jest.mock("./api", () => ({
   api: {
-    listEmployees: jest.fn().mockResolvedValue([]),
+    listEmployees: jest.fn().mockResolvedValue({
+      data: [],
+      meta: { page: 1, per_page: 25, total_count: 0, total_pages: 1 }
+    }),
     createEmployee: jest.fn(),
     updateEmployee: jest.fn(),
     deleteEmployee: jest.fn(),
@@ -17,7 +20,10 @@ const mockedApi = api as jest.Mocked<typeof api>;
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockedApi.listEmployees.mockResolvedValue([]);
+  mockedApi.listEmployees.mockResolvedValue({
+    data: [],
+    meta: { page: 1, per_page: 25, total_count: 0, total_pages: 1 }
+  });
   mockedApi.createEmployee.mockResolvedValue({ id: 99 } as never);
   mockedApi.updateEmployee.mockResolvedValue({ id: 1 } as never);
   mockedApi.deleteEmployee.mockResolvedValue(undefined as never);
@@ -58,19 +64,22 @@ test("creates employee from form", async () => {
 });
 
 test("edits employee salary", async () => {
-  mockedApi.listEmployees.mockResolvedValueOnce([
-    {
-      id: 1,
-      full_name: "Alex Carter",
-      job_title: "Software Engineer",
-      country: "India",
-      salary_cents: 1000000,
-      email: "alex@example.com",
-      department: "Engineering",
-      hired_on: "2022-01-01",
-      status: "active"
-    }
-  ]);
+  mockedApi.listEmployees.mockResolvedValueOnce({
+    data: [
+      {
+        id: 1,
+        full_name: "Alex Carter",
+        job_title: "Software Engineer",
+        country: "India",
+        salary_cents: 1000000,
+        email: "alex@example.com",
+        department: "Engineering",
+        hired_on: "2022-01-01",
+        status: "active"
+      }
+    ],
+    meta: { page: 1, per_page: 25, total_count: 1, total_pages: 1 }
+  });
 
   render(<App />);
   await waitFor(() => expect(screen.getByText("Alex Carter")).toBeInTheDocument());
@@ -83,19 +92,22 @@ test("edits employee salary", async () => {
 });
 
 test("loads insights for job title filter", async () => {
-  mockedApi.listEmployees.mockResolvedValueOnce([
-    {
-      id: 2,
-      full_name: "Maya Scott",
-      job_title: "Software Engineer",
-      country: "India",
-      salary_cents: 1100000,
-      email: "maya@example.com",
-      department: "Engineering",
-      hired_on: "2021-01-01",
-      status: "active"
-    }
-  ]);
+  mockedApi.listEmployees.mockResolvedValueOnce({
+    data: [
+      {
+        id: 2,
+        full_name: "Maya Scott",
+        job_title: "Software Engineer",
+        country: "India",
+        salary_cents: 1100000,
+        email: "maya@example.com",
+        department: "Engineering",
+        hired_on: "2021-01-01",
+        status: "active"
+      }
+    ],
+    meta: { page: 1, per_page: 25, total_count: 1, total_pages: 1 }
+  });
 
   render(<App />);
   await waitFor(() => expect(screen.getByRole("button", { name: /Load Insights/i })).toBeInTheDocument());
